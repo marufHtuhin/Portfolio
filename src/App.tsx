@@ -20,8 +20,13 @@ const NAV = [
   { id: 'contact', label: 'Contact' },
 ];
 
-type Project = {
+export type Project = {
+  slug: string;
   title: string;
+  context: string;
+  seoTitle: string;
+  seoDescription: string;
+  overview: string[];
   annotation?: string;
   liveDot?: boolean;
   shot: string;
@@ -39,7 +44,16 @@ type Project = {
 };
 
 const FARM_MARKET: Project = {
+  slug: 'farmmarket',
   title: 'FarmMarket',
+  context: 'Team Agronexis · International AI Builders Congress 2026',
+  seoTitle: 'FarmMarket — Fair-Price Agricultural Marketplace | Md. Maruf Hasan Tuhin',
+  seoDescription:
+    'FarmMarket is a bilingual fair-price agricultural marketplace for Bangladesh with smart demand matching, price forecasting, live market data and the Krishi Bondhu AI assistant.',
+  overview: [
+    'FarmMarket connects Bangladeshi farmers directly with buyers so produce can move at a fairer price without the middleman taking the margin. Farmers list produce, buyers post demand, and the bilingual Bangla/English interface keeps the same marketplace usable on desktop and mobile.',
+    'The system combines a React and TypeScript frontend with a FastAPI and MySQL/TiDB backend. It includes account roles, carts and cash-on-delivery checkout, order and delivery tracking, notifications, admin moderation, live market prices and weather.',
+  ],
   annotation: 'live',
   liveDot: true,
   shot: '/shots/farmmarket.jpg',
@@ -47,9 +61,9 @@ const FARM_MARKET: Project = {
   desc: 'Fair-price agricultural marketplace for Bangladesh — farmers list produce, buyers post demand, and the two meet without the middleman taking the margin. Built with Team Agronexis for a hackathon; bilingual BN/EN throughout.',
   feats: [
     'Smart demand matching — rule-based weighted score',
-    '8-week price forecast (scikit-learn)',
-    'Krishi Bondhu AI assistant, powered by Google Gemini',
-    'Logistics planner + Digital Twin batch tracking with QR',
+    'Live market prices and weather for eight divisions',
+    'Krishi Bondhu AI assistant for farming questions and prices',
+    'Orders, delivery tracking, notifications and admin moderation',
   ],
   stack: [
     'React',
@@ -58,8 +72,7 @@ const FARM_MARKET: Project = {
     'FastAPI',
     'MySQL · TiDB Cloud',
     'JWT',
-    'Google Gemini',
-    'scikit-learn',
+    'OpenRouter',
     'Open-Meteo',
     'OpenStreetMap',
     'Docker',
@@ -71,7 +84,16 @@ const FARM_MARKET: Project = {
 };
 
 const AMADER_KRISHI: Project = {
+  slug: 'amaderkrishi-ai',
   title: 'AmaderKrishi AI',
+  context: 'SDP-II project · BUBT',
+  seoTitle: 'AmaderKrishi AI — Bengali Agriculture Assistant | Md. Maruf Hasan Tuhin',
+  seoDescription:
+    'AmaderKrishi AI is a Bengali agriculture assistant with Gemini chat, crop-disease analysis from photos and spoken answers, built with FastAPI and MySQL.',
+  overview: [
+    'AmaderKrishi AI helps farmers ask agriculture questions in Bangla instead of forcing them through an English-only interface. A farmer can chat with Gemini, upload a crop photo for disease analysis, and listen to the answer through the Web Speech API.',
+    'The project pairs a FastAPI backend and MySQL database with Gemini text and vision features. It was built as an SDP-II project at BUBT.',
+  ],
   shot: '/shots/amaderkrishi.jpg',
   shotAlt: 'AmaderKrishi AI — crop disease diagnosis: a papaya plant photo with a detailed Bangla answer from Gemini',
   desc: 'Bengali agriculture assistant — chat with Gemini in Bangla, photograph a crop to check for disease, and hear answers spoken aloud. My SDP-II project.',
@@ -84,7 +106,16 @@ const AMADER_KRISHI: Project = {
 };
 
 const ECOMMERCE: Project = {
+  slug: 'ecommerce-sales-inventory-system',
   title: 'E-commerce Sales & Inventory System',
+  context: 'Database course project · BUBT',
+  seoTitle: 'E-commerce Sales & Inventory System — POS and Inventory | Md. Maruf Hasan Tuhin',
+  seoDescription:
+    'A full-stack point-of-sale and inventory system with JWT authentication, product and stock management, invoices, VAT, discounts and automatic stock deduction.',
+  overview: [
+    'This point-of-sale and inventory system covers the daily flow of a small shop: authenticated users manage products and stock, record sales, apply VAT and discounts, and print invoices while inventory is deducted automatically.',
+    'The backend uses FastAPI, SQLAlchemy and JWT authentication, with MySQL and SQLite database options. Dashboard statistics summarize sales and stock activity.',
+  ],
   shot: '/shots/ecommerce.jpg',
   shotAlt: 'E-commerce POS landing page — Elevate Your Sales Game with Our Powerful POS Application',
   desc: 'Full-stack point-of-sale and inventory system: JWT auth, product and stock CRUD, sales and invoices with automatic stock deduction, VAT and discounts, dashboard stats, and printable invoices. Built for a database course.',
@@ -101,7 +132,16 @@ const ECOMMERCE: Project = {
 };
 
 const SNAKE: Project = {
+  slug: 'snake-game-ai',
   title: 'Snake Game AI',
+  context: 'AI course project · BUBT',
+  seoTitle: 'Snake Game AI — A* Pathfinding in Python | Md. Maruf Hasan Tuhin',
+  seoDescription:
+    'Snake Game AI is a Python and Pygame game with an A* pathfinding autopilot, manual keyboard and touch play, and a browser-playable live demo.',
+  overview: [
+    'Snake Game AI turns the classic snake game into a visible pathfinding exercise. The autopilot uses A* search to plan a route to food while avoiding its own body, and the planned path can be seen as it plays.',
+    'Players can also switch to manual keyboard or touch controls. The Python and Pygame project runs in the browser through pygbag.',
+  ],
   annotation: 'live demo',
   shot: '/shots/snake.jpg',
   shotAlt: 'Snake Game AI — AI autopilot playing with the A* path shown as dots',
@@ -116,7 +156,16 @@ const SNAKE: Project = {
 };
 
 const PULSEWATCH: Project = {
+  slug: 'pulsewatch-ai',
   title: 'PulseWatch AI',
+  context: 'Personal project · live multi-user SaaS',
+  seoTitle: 'PulseWatch AI — API Monitoring with AI Incident Explanations | Md. Maruf Hasan Tuhin',
+  seoDescription:
+    'PulseWatch AI monitors APIs with real HTTP checks, deterministic anomaly detection, latency percentiles, Telegram alerts, SSL expiry warnings and AI incident explanations.',
+  overview: [
+    'PulseWatch AI watches APIs and explains what changed when something breaks. Real HTTP checks feed a deterministic anomaly engine that looks for latency spikes, errors, timeouts, baseline drift and SSL expiry, while OpenRouter turns incident evidence into a readable explanation.',
+    'It is a multi-user SaaS with open registration, per-user monitors and settings, JWT authentication, forgot-password OTP, Telegram alerts, P50/P95/P99 latency views and an admin panel.',
+  ],
   annotation: 'live',
   liveDot: true,
   shot: '/shots/pulsewatch.png',
@@ -142,7 +191,11 @@ const PULSEWATCH: Project = {
 
 /* Featured card (shown when it matches the active filter) + flip-card grid below the filters. Counts include the featured card, so they match the projects actually visible. */
 const FLIP_PROJECTS = [PULSEWATCH, AMADER_KRISHI, ECOMMERCE, SNAKE];
-const ALL_PROJECTS = [FARM_MARKET, ...FLIP_PROJECTS];
+export const ALL_PROJECTS = [FARM_MARKET, ...FLIP_PROJECTS];
+
+export function projectPath(project: Project) {
+  return `/projects/${project.slug}`;
+}
 
 type Filter = 'all' | 'live' | 'ai';
 
@@ -502,7 +555,7 @@ function FeaturedCard({ project }: { project: Project }) {
             {project.annotation}
           </span>
         )}
-        <h3>{project.title}</h3>
+        <h3><a className="project-title-link" href={projectPath(project)}>{project.title}</a></h3>
         <p>{project.desc}</p>
         {project.feats && (
           <ul className="proj-feats">
@@ -519,6 +572,9 @@ function FeaturedCard({ project }: { project: Project }) {
           ))}
         </div>
         <div className="proj-links">
+          <a className="text-link" href={projectPath(project)}>
+            Project details <ArrowIcon />
+          </a>
           {project.live && (
             <a className="text-link" href={project.live} target="_blank" rel="noreferrer">
               Live site <ArrowIcon />
@@ -570,7 +626,7 @@ function FlipCard({ project }: { project: Project }) {
             </span>
           </div>
           <div className="flip-body">
-            <h3>{project.title}</h3>
+            <h3><a className="project-title-link" href={projectPath(project)}>{project.title}</a></h3>
             <p>{project.short}</p>
             <div className="pills">
               {project.stack.map((s) => (
@@ -580,7 +636,7 @@ function FlipCard({ project }: { project: Project }) {
               ))}
             </div>
             <div className="flip-foot">
-              <span>Click for details</span>
+              <span>Click card to flip</span>
               <span className="flip-links">
                 {project.live && (
                   <a className="text-link" href={project.live} target="_blank" rel="noreferrer">
@@ -611,6 +667,9 @@ function FlipCard({ project }: { project: Project }) {
             <div className="flip-foot">
               <span>Flip back</span>
               <span className="flip-links">
+                <a className="text-link" href={projectPath(project)}>
+                  Details <ArrowIcon />
+                </a>
                 {project.live && (
                   <a className="btn flip-btn" href={project.live} target="_blank" rel="noreferrer">
                     Live site <ArrowIcon />
@@ -628,6 +687,193 @@ function FlipCard({ project }: { project: Project }) {
   );
 }
 
+
+/* ---------- prerendered project detail pages ---------- */
+
+export type RouteMeta = {
+  path: string;
+  title: string;
+  description: string;
+  image: string;
+  type: 'website' | 'article';
+  project?: Project;
+};
+
+export const HOME_META: RouteMeta = {
+  path: '/',
+  title: 'Md. Maruf Hasan Tuhin — Backend Developer',
+  description:
+    'Md. Maruf Hasan Tuhin — CSE student at BUBT and backend developer in Dhaka. FarmMarket, AmaderKrishi AI, and other projects built in Python, FastAPI, and Django.',
+  image: 'https://marufhtuhin.dev/og.png',
+  type: 'website',
+};
+
+export function getRouteMeta(pathname: string): RouteMeta {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  const project = ALL_PROJECTS.find((item) => projectPath(item) === clean);
+  if (!project) return HOME_META;
+  return {
+    path: projectPath(project),
+    title: project.seoTitle,
+    description: project.seoDescription,
+    image: `https://marufhtuhin.dev${project.shot}`,
+    type: 'article',
+    project,
+  };
+}
+
+function ProjectPage({ project }: { project: Project }) {
+  const [theme, setTheme] = useState<Theme>(readInitialTheme);
+  const highlights = project.feats ?? project.built ?? [];
+  const others = ALL_PROJECTS.filter((item) => item.slug !== project.slug);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
+    try {
+      localStorage.setItem('maruf-theme', theme);
+    } catch {
+      /* storage unavailable — theme still applies for this visit */
+    }
+  }, [theme]);
+
+  return (
+    <>
+      <header className="site-header">
+        <div className="wrap header-inner">
+          <a className="brand" href="/" aria-label="Maruf Hasan — home">
+            <span className="brand-mark">MH</span>
+            <span className="brand-name">Maruf</span>
+          </a>
+          <nav className="nav project-nav" aria-label="Project page">
+            <a href="/#about">About</a>
+            <a href="/#projects">Projects</a>
+            <a href="/#skills">Skills</a>
+            <a href="/#contact">Contact</a>
+          </nav>
+          <a className="btn say-hello" href="/#contact">
+            Say hello
+          </a>
+          <button
+            className="theme-toggle"
+            type="button"
+            onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          >
+            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+          </button>
+        </div>
+      </header>
+
+      <main className="project-page">
+        <div className="wrap">
+          <nav className="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/#projects">Projects</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{project.title}</span>
+          </nav>
+
+          <article>
+            <header className="project-hero">
+              <div>
+                <div className="eyebrow">{project.context}</div>
+                <h1>{project.title}</h1>
+                <p className="project-lede">{project.desc}</p>
+                <div className="project-actions">
+                  {project.live && (
+                    <a className="btn" href={project.live} target="_blank" rel="noreferrer">
+                      Live site <ArrowIcon />
+                    </a>
+                  )}
+                  <a className="btn project-repo-btn" href={project.repo} target="_blank" rel="noreferrer">
+                    GitHub repo <ArrowIcon />
+                  </a>
+                </div>
+              </div>
+              <figure className="project-shot">
+                <span className="tape" aria-hidden="true" />
+                <img src={project.shot} alt={project.shotAlt} />
+              </figure>
+            </header>
+
+            <div className="project-detail-grid">
+              <section className="project-copy" aria-labelledby="project-overview">
+                <h2 id="project-overview">Overview</h2>
+                {project.overview.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </section>
+
+              <aside className="project-facts" aria-label={`${project.title} details`}>
+                <section>
+                  <h2>What I built</h2>
+                  <ul className="project-highlights">
+                    {highlights.map((item) => (
+                      <li key={item}>
+                        <CheckIcon />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+                <section>
+                  <h2>Tech stack</h2>
+                  <div className="pills">
+                    {project.stack.map((item) => (
+                      <span className="pill" key={item}>
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </section>
+              </aside>
+            </div>
+          </article>
+
+          <nav className="more-projects" aria-labelledby="more-projects">
+            <div className="eyebrow">keep exploring</div>
+            <h2 id="more-projects">More projects</h2>
+            <div className="more-project-grid">
+              {others.map((item) => (
+                <a className="more-project-card" href={projectPath(item)} key={item.slug}>
+                  <span>{item.category ?? item.context}</span>
+                  <strong>{item.title}</strong>
+                  <small>{item.short ?? item.desc}</small>
+                </a>
+              ))}
+            </div>
+            <a className="text-link" href="/#projects">
+              Back to all projects
+            </a>
+          </nav>
+        </div>
+      </main>
+
+      <footer className="site-footer">
+        <div className="wrap">
+          <div className="footer-grid">
+            <div>
+              <div className="footer-name">Md. Maruf Hasan Tuhin</div>
+              <p className="footer-bio">
+                CSE student at BUBT and backend developer in Dhaka. Python, FastAPI,
+                Django — building the parts that make an app run.
+              </p>
+            </div>
+            <nav className="footer-nav" aria-label="Footer">
+              <a href="/">Home</a>
+              <a href="/#projects">Projects</a>
+              <a href="/#about">About</a>
+              <a href="/#contact">Contact</a>
+            </nav>
+          </div>
+          <div className="copyright">© 2026 Md. Maruf Hasan Tuhin</div>
+        </div>
+      </footer>
+    </>
+  );
+}
+
 /* ---------- app ---------- */
 
 function readInitialTheme(): Theme {
@@ -637,7 +883,8 @@ function readInitialTheme(): Theme {
   return 'light';
 }
 
-export default function App() {
+function HomePage() {
+
   const [theme, setTheme] = useState<Theme>(readInitialTheme);
   const [progress, setProgress] = useState(0);
   const [showTop, setShowTop] = useState(false);
@@ -1247,4 +1494,13 @@ export default function App() {
       </button>
     </>
   );
+}
+
+
+export default function App({ pathname }: { pathname?: string } = {}) {
+  const routePath =
+    pathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/');
+  const cleanPath = routePath.replace(/\/+$/, '') || '/';
+  const routeProject = ALL_PROJECTS.find((project) => projectPath(project) === cleanPath);
+  return routeProject ? <ProjectPage project={routeProject} /> : <HomePage />;
 }

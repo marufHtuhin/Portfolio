@@ -56,6 +56,7 @@
     </script>
     <script>
       // Apply the saved theme before first paint (no light/dark flash).
+      document.documentElement.classList.add('js');
       try {
         var t = localStorage.getItem('maruf-theme');
         if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
