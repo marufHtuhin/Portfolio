@@ -57,7 +57,7 @@ const FARM_MARKET: Project = {
   annotation: 'live',
   liveDot: true,
   shot: '/shots/farmmarket.jpg',
-  shotAlt: 'FarmMarket marketplace — product listings with prices in Bangla and English',
+  shotAlt: 'FarmMarket homepage — Bangla hero with sea-green category bar and fresh produce panels',
   desc: 'Fair-price agricultural marketplace for Bangladesh — farmers list produce, buyers post demand, and the two meet without the middleman taking the margin. Built with Team Agronexis for a hackathon; bilingual BN/EN throughout.',
   feats: [
     'Smart demand matching — rule-based weighted score',
