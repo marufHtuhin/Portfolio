@@ -78,7 +78,7 @@ const FARM_MARKET: Project = {
     'Docker',
     'Render',
   ],
-  live: 'https://farmmarket-gdcm.onrender.com',
+  live: 'https://farmmarketai.vercel.app',
   repo: 'https://github.com/marufHtuhin/FarmMarket',
   ai: true,
 };
