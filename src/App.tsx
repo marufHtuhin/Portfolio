@@ -245,7 +245,7 @@ const JOURNEY = [
     org: 'Bangladesh University of Business and Technology · Dhaka',
     now: true,
     duration: '3rd year · now',
-    desc: 'CGPA 3.70. Backend focus — APIs, databases, and FarmMarket, the biggest thing I have built so far.',
+    desc: 'Backend focus — APIs, databases, and FarmMarket, the biggest thing I have built so far.',
   },
   {
     dates: '2025 — 2026',
@@ -1091,7 +1091,7 @@ function HomePage() {
               <span className="section-note">
                 B.Sc. CSE, BUBT
                 <br />
-                CGPA 3.70
+                3rd year
               </span>
             </div>
             <div className="about-grid reveal">
@@ -1116,10 +1116,6 @@ function HomePage() {
                   <div className="about-stat">
                     <b>300+</b>
                     <span>LeetCode problems</span>
-                  </div>
-                  <div className="about-stat">
-                    <b>3.70</b>
-                    <span>CGPA</span>
                   </div>
                 </div>
               </div>
