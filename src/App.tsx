@@ -49,7 +49,7 @@ const FARM_MARKET: Project = {
   context: 'Team Agronexis · International AI Builders Congress 2026',
   seoTitle: 'FarmMarket — Fair-Price Agricultural Marketplace | Md. Maruf Hasan Tuhin',
   seoDescription:
-    'FarmMarket is a bilingual fair-price agricultural marketplace for Bangladesh with smart demand matching, price forecasting, live market data and the Krishi Bondhu AI assistant.',
+    'FarmMarket is a bilingual fair-price agricultural marketplace for Bangladesh with smart demand matching, guest checkout with cash on delivery, live market prices and the KrishiBondhu AI assistant.',
   overview: [
     'FarmMarket connects Bangladeshi farmers directly with buyers so produce can move at a fairer price without the middleman taking the margin. Farmers list produce, buyers post demand, and the bilingual Bangla/English interface keeps the same marketplace usable on desktop and mobile.',
     'The system combines a React and TypeScript frontend with a FastAPI and MySQL/TiDB backend. It includes account roles, carts and cash-on-delivery checkout, order and delivery tracking, notifications, admin moderation, live market prices and weather.',
@@ -279,7 +279,7 @@ const SKILL_GROUPS = [
   { title: 'Backend', glyph: 'BE', items: ['FastAPI', 'Django', 'DRF', 'REST APIs', 'JWT auth'] },
   { title: 'Languages', glyph: 'PY', items: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'C++', 'Java'] },
   { title: 'Data', glyph: 'DB', items: ['MySQL', 'PostgreSQL', 'SQLite', 'SQLAlchemy', 'Alembic'] },
-  { title: 'AI & ML', glyph: 'AI', items: ['Google Gemini', 'scikit-learn', 'RAG-lite', 'Open-Meteo'] },
+  { title: 'AI & ML', glyph: 'AI', items: ['OpenRouter', 'Google Gemini', 'RAG-lite', 'Open-Meteo'] },
   { title: 'Tools', glyph: 'TL', items: ['Git & GitHub', 'Docker', 'Postman', 'pytest', 'Vitest'] },
   { title: 'Deploy', glyph: 'CD', items: ['Render', 'Vercel', 'TiDB Cloud'] },
 ];
@@ -293,7 +293,7 @@ const EXPERIENCE = [
     label: 'Hackathon',
     bullets: [
       'Bilingual fair-price marketplace — React + TypeScript frontend, FastAPI + MySQL/TiDB backend',
-      'Smart demand matching, 8-week price forecasting, Gemini-powered Krishi Bondhu assistant',
+      'Smart demand matching, guest checkout with COD, live BazarDor/DAM prices, KrishiBondhu AI assistant (RAG-lite + OpenRouter)',
     ],
   },
   {
@@ -356,8 +356,8 @@ const SERVICES = [
   },
   {
     title: 'AI Features',
-    desc: 'Gemini chat and vision, RAG-lite retrieval over your own notes, and scikit-learn forecasting.',
-    tags: ['Gemini', 'scikit-learn', 'RAG-lite'],
+    desc: 'LLM chat and vision, RAG-lite retrieval over curated notes with live data grounding, and model fallback chains.',
+    tags: ['OpenRouter', 'Gemini', 'RAG-lite'],
   },
 ];
 
